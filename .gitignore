@@ -4,4 +4,4 @@
 !.env.example
 
 *.tfvars
-.terraform/
+**/.terraform/
