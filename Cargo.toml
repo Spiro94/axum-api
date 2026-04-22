@@ -1,0 +1,51 @@
+[package]
+name = "axum-api"
+version = "0.1.0"
+edition = "2024"
+
+[target.x86_64-unknown-linux-musl]
+linker = "x86_64-linux-musl-gcc"
+
+[dependencies]
+# Web framework
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+
+# Middleware
+tower = { version = "0.5", features = ["timeout", "limit"] }
+tower-http = { version = "0.6", features = [
+    "cors",
+    "trace",
+    "compression-gzip",
+    "timeout",
+] }
+
+# Database
+sqlx = { version = "0.8", features = [
+    "runtime-tokio-rustls", # async runtime + TLS
+    "tls-rustls",           # TLS support with Rustls
+    "postgres",             # Postgres driver
+    "macros",               # query! and query_as! macros
+    "uuid",                 # native UUID <-> Uuid mapping
+    "chrono",               # native TIMESTAMPTZ <-> DateTime mapping
+] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+thiserror = "2"
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Utilities
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+
+# OpenAPI documentation
+utoipa = { version = "5", features = ["axum_extras", "uuid", "chrono"] }
+utoipa-swagger-ui = { version = "9", features = ["axum"] }
